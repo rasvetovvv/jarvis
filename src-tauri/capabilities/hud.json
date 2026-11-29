@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "hud",
+  "description": "Status pill: listens to Jarvis events, no window controls",
+  "windows": ["hud"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.cache/
+dist/
+build/
+*.egg-info/
+.env
+*.sqlite3*
+src-tauri/target/
+src-tauri/gen/
+Jarvis.exe
+.impeccable/shots/
+
+# Local tooling and leftovers
+.claude/
+.impeccable/
+jarvis/
+doctor.json
+
+# Personal design assets that may not be redistributed (see ui/assets/PROVENANCE.md)
+ui/assets/*.ttf
+ui/assets/ribbons.png

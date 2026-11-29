@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Jarvis</title>
+  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 2v-9.5A8.5 8.5 0 0 1 9.5 4h3a8.5 8.5 0 0 1 8.5 7.5Z"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3 1-2h4l1 2 3 2 2-.1 2 3-1 2v4l1 2-2 3-2-.1-3 2-1 2h-4l-1-2-3-2-2 .1-2-3 1-2v-4L2 8l2-3 2 .1Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Zm0 0v7h7M7 13h10M7 17h7"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 17l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(1 0) scale(.9)"/></symbol>
+</defs></svg>
+<div class="app-shell">
+  <header class="titlebar" data-tauri-drag-region>
+    <a class="brand" href="#chat" aria-label="Jarvis — діалог"><span class="brand-mark">J</span><span>Jarvis</span></a>
+    <div class="title-center" data-tauri-drag-region>Особистий помічник</div>
+    <div class="window-actions"><span class="language-label">UA</span>
+      <button id="minimize" class="window-button" aria-label="Згорнути"><svg><use href="#i-minus"/></svg></button>
+      <button id="maximize" class="window-button" aria-label="Розгорнути"><svg><use href="#i-max"/></svg></button>
+      <button id="hide-window" class="window-button close-window" aria-label="Сховати в трей"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <nav aria-label="Розділи">
+        <button class="nav-item active" data-view="chat"><svg><use href="#i-chat"/></svg><span>Діалог</span><span class="nav-key">1</span></button>
+        <button class="nav-item" data-view="memory"><svg><use href="#i-memory"/></svg><span>Пам’ять</span><span id="memory-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="reminders"><svg><use href="#i-bell"/></svg><span>Нагадування</span><span id="reminder-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><svg><use href="#i-settings"/></svg><span>Налаштування</span></button>
+        <div class="local-note"><span class="small-dot"></span>Пам’ять на цьому ПК</div>
+        <button id="quit" class="text-button quit-button">Вийти з Jarvis</button>
+      </div>
+    </aside>
+    <main>
+      <div id="preview-banner" class="preview-banner" hidden>Перегляд дизайну · для роботи запустіть Jarvis.exe</div>
+      <section id="view-chat" class="view chat-view" aria-label="Діалог">
+        <div class="conversation-header"><div><h1>Діалог</h1><p>Можете просто сказати «Джарвіс».</p></div><div class="model-pill"><span class="small-dot"></span>GPT-6.1 Sol<span class="effort-label">Medium</span></div></div>
+        <div class="chat-layout">
+          <div class="conversation">
+            <div id="welcome" class="welcome">
+              <div class="voice-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 28v8m8-16v24m9-32v40m10-35v30m9-25v20m9-13v6"/></svg></div>
+              <h2>Я поруч.<br>Що зробимо?</h2>
+              <p>Відкрити програму, зберегти думку<br>чи нагадати про важливе — кажіть.</p>
+              <button id="welcome-listen" class="primary-button"><svg><use href="#i-mic"/></svg><span>Увімкнути мікрофон</span><svg class="button-arrow"><use href="#i-arrow"/></svg></button>
+              <div class="suggestions" aria-label="Приклади команд">
+                <button data-prompt="Відкрий браузер"><svg><use href="#i-screen"/></svg>Відкрий браузер</button>
+                <button data-prompt="Запам’ятай, що "><svg><use href="#i-memory"/></svg>Запам’ятай дещо</button>
+                <button data-prompt="Знайди у фоні "><svg><use href="#i-link"/></svg>Знайди у фоні</button>
+                <button data-prompt="Стеж, як я пишу код, і підказуй помилки"><svg><use href="#i-screen"/></svg>Стеж за кодом</button>
+                <button data-prompt="Слухай урок у Google Meet і одразу підказуй відповіді на запитання"><svg><use href="#i-mic"/></svg>Слухай урок</button>
+              </div>
+            </div>
+            <div id="messages" class="messages" role="log" aria-label="Історія діалогу" aria-live="polite"></div>
+            <div class="composer-wrap">
+              <div class="composer"><textarea id="prompt" rows="2" maxlength="20000" aria-label="Ваша команда" placeholder="Напишіть команду або зверніться: «Джарвіс…»"></textarea>
+                <div class="composer-bottom"><button id="mic-toggle" class="mic-control" aria-pressed="false"><svg><use href="#i-mic"/></svg><span id="mic-label">Мікрофон вимкнено</span></button><button id="send" class="send-button" aria-label="Надіслати команду"><svg><use href="#i-up"/></svg></button></div>
+              </div><div class="composer-hint"><span>Enter — надіслати <span class="hint-separator">·</span> Shift+Enter — новий рядок</span><span>Українська</span></div>
+            </div>
+          </div>
+          <aside class="context-panel" aria-label="Стан помічника">
+            <h2>Підключення</h2>
+            <div class="connection-row"><span class="service-icon"><svg><use href="#i-chat"/></svg></span><div><strong>ChatGPT</strong><span id="account-label">Підключення…</span></div><span id="account-dot" class="status-dot"></span></div>
+            <div class="connection-row"><span class="service-icon"><svg><use href="#i-mic"/></svg></span><div><strong>VoiceStudio</strong><span id="voice-label">Перевірка…</span></div><span id="voice-dot" class="status-dot"></span></div>
+            <div id="voice-help" class="service-help" hidden><p>Для голосу запустіть VoiceStudio. Текстовий діалог уже доступний.</p><button class="text-button" data-view="settings">Налаштувати голос <svg><use href="#i-arrow"/></svg></button></div>
+            <div class="context-divider"></div>
+            <div class="section-line"><h2>Фонові задачі</h2><button class="icon-button" id="show-desk-side" aria-label="Показати стіл Джарвіса на 60 секунд" title="Показати стіл Джарвіса · F8 — назад"><svg><use href="#i-screen"/></svg></button></div>
+            <div id="tasks" class="upcoming"><p class="empty-small">Немає фонових задач.<br>Скажіть: «Знайди у фоні…»</p></div>
+            <div class="context-divider"></div>
+            <div class="section-line"><h2>Найближче</h2><button class="icon-button" data-view="reminders" aria-label="Усі нагадування"><svg><use href="#i-arrow"/></svg></button></div>
+            <div id="upcoming" class="upcoming"><p class="empty-small">Поки без нагадувань.<br>Скажіть, коли нагадати.</p></div>
+            <div class="context-footer"><svg><use href="#i-link"/></svg><span>Вхід через вашу підписку.<br>Голос обробляється локально.</span></div>
+          </aside>
+        </div>
+      </section>
+      <section id="view-memory" class="view" hidden><div class="page-heading"><h1>Пам’ять</h1><p>Що Джарвіс знає про вас. Факти з розмов можна виправляти й видаляти.</p></div>
+        <div class="subtabs"><button class="subtab active" data-memory-tab="facts">Факти <span id="facts-count">0</span></button><button class="subtab" data-memory-tab="notes">Нотатки <span id="notes-count">0</span></button></div>
+        <div id="facts-area"><input id="memory-search" type="search" aria-label="Пошук у пам’яті" placeholder="Знайти факт, звичку або вподобання…"><div id="facts-list" class="records-list"></div></div><div id="notes-area" hidden><form id="note-form" class="note-form"><textarea id="note-text" maxlength="20000" rows="3" aria-label="Нова нотатка" placeholder="Запишіть думку…"></textarea><button class="primary-button" type="submit">Зберегти нотатку</button></form><div id="notes-list" class="records-list"></div></div>
+      </section>
+      <section id="view-reminders" class="view" hidden><div class="page-heading"><h1>Нагадування</h1><p>Справи, про які Джарвіс нагадає вчасно.</p></div><div class="info-strip"><svg><use href="#i-bell"/></svg><span>Залишайте Jarvis запущеним. Під час сну ПК нагадування зачекають на пробудження.</span></div><div id="reminders-list" class="records-list"></div><button class="secondary-button" id="new-reminder">Додати через діалог <svg><use href="#i-arrow"/></svg></button></section>
+      <section id="view-settings" class="view settings-view" hidden><div class="page-heading"><h1>Налаштування</h1><p>Голос, підключення й доступ до комп’ютера.</p></div>
+        <form id="settings-form"><div class="settings-section"><div class="settings-title"><h2>Модель</h2><p>Вхід через обліковий запис ChatGPT.</p></div><div class="model-settings"><span>GPT-6.1 Sol</span><label class="effort-choice">Обдумування<select name="effort" aria-label="Рівень обдумування"><option value="low">Low · найшвидше</option><option value="medium">Medium · баланс</option><option value="high">High · докладніше</option></select></label><button id="login" type="button" class="secondary-button">Увійти в ChatGPT <svg><use href="#i-arrow"/></svg></button></div>
+          <div class="toggle-row"><div><strong>Швидкий режим (Fast)</strong><p>Відповіді приблизно вдвічі швидші, але витрачають більше ліміту підписки.</p></div><input class="switch" name="fast_mode" type="checkbox" aria-label="Швидкий режим"></div>
+          <div class="toggle-row"><div><strong>Пошук в інтернеті</strong><p>Відповідати на запитання через вбудований пошук, без відкриття браузера.</p></div><input class="switch" name="web_search" type="checkbox" aria-label="Пошук в інтернеті"></div></div>
+          <div class="settings-section"><div class="settings-title"><h2>Український голос</h2><p>Локальний API VoiceStudio. Оберіть у ньому модель з підтримкою української.</p></div><div class="form-grid">
+            <label>Адреса VoiceStudio<input name="voice_url" type="url" required placeholder="http://127.0.0.1:3900"></label>
+            <label>Голос / ID профілю<input name="voice" required placeholder="default"></label>
+            <label>Темп мовлення · 1 — звичайний<input name="speech_speed" type="number" min="0.5" max="1.5" step="0.01" required></label>
+            <label>Модель озвучення<input name="tts_model" required placeholder="tts-1"></label>
+            <label>Модель розпізнавання<input name="stt_model" required placeholder="whisper-1"></label>
+            <label>Мова розпізнавання<select name="stt_language"><option value="auto">Автоматично · українська / English</option><option value="uk">Українська</option><option value="en">English</option></select></label>
+            <label>Пауза завершення фрази · мс<input name="speech_pause_ms" type="number" min="600" max="3000" step="100" required></label>
+            <label>Продовження розмови без «Джарвіс» · с<input name="follow_up_seconds" type="number" min="0" max="20" step="1" required></label>
+            <label class="wide-field">Назви для точнішого розпізнавання<input name="speech_vocabulary" maxlength="800" placeholder="Джарвіс, Steam, Discord, власні назви…"></label>
+            <label>Слова активації<input name="wake_words" required placeholder="джарвіс, jarvis"></label>
+            <label>Поріг мікрофона<input name="voice_threshold" type="number" min="0.001" max="0.5" step="0.001" required></label>
+          </div><button type="button" id="launch-voice" class="secondary-button voice-launch">Відкрити VoiceStudio <svg><use href="#i-arrow"/></svg></button>
+          <div class="toggle-row"><div><strong>Запускати разом із Windows</strong><p>Джарвіс тихо стартує в треї після входу в Windows, щоб слухати й не пропускати нагадування.</p></div><input class="switch" name="start_with_windows" type="checkbox" aria-label="Запускати разом із Windows"></div>
+          <div class="toggle-row"><div><strong>Слухати після запуску</strong><p>Постійно чекати на звернення «Джарвіс».</p></div><input class="switch" name="listen_on_start" type="checkbox" aria-label="Слухати після запуску"></div>
+          <div class="toggle-row"><div><strong>Запускати VoiceStudio автоматично</strong><p>Якщо голос не відповідає, Джарвіс сам запускає VoiceStudio на своєму столі — його вікно вам не заважатиме.</p></div><input class="switch" name="launch_voicestudio" type="checkbox" aria-label="Запускати VoiceStudio автоматично"></div>
+          <div class="toggle-row"><div><strong>Озвучувати відповіді</strong><p>Розмова через локальний голос VoiceStudio.</p></div><input class="switch" name="speak_answers" type="checkbox" aria-label="Озвучувати відповіді"></div></div>
+          <div class="settings-section"><div class="settings-title"><h2>Під час роботи</h2><p>Короткі коментарі з’являються під час дій. Нову команду можна надіслати одразу; F8 очищає чергу.</p></div><div class="toggle-row"><div><strong>Коментувати дії голосом</strong><p>Наприклад: «Відкриваю браузер». Коментар не затримує виконання.</p></div><input class="switch" name="narrate_actions" type="checkbox" aria-label="Коментувати дії голосом"></div>
+          <div class="toggle-row"><div><strong>Міні-HUD поверх вікон</strong><p>Маленька панель у правому нижньому куті: що чує Джарвіс, що робить і субтитри відповіді. Не забирає фокус. Клік по ній відкриває це вікно.</p></div><input class="switch" name="show_hud" type="checkbox" aria-label="Міні-HUD поверх вікон"></div>
+          <div class="toggle-row"><div><strong>Миттєві команди</strong><p>«Відкрий калькулятор», «тихіше», «наступний трек», «котра година», «таймер на 5 хвилин» — без запиту до GPT.</p></div><input class="switch" name="quick_commands" type="checkbox" aria-label="Миттєві команди"></div>
+          <div class="toggle-row"><div><strong>Озвучувати фонові задачі</strong><p>Результати пошуку у фоні та коментарі спостерігача, коли Джарвіс вільний.</p></div><input class="switch" name="speak_tasks" type="checkbox" aria-label="Озвучувати фонові задачі"></div>
+          <div class="toggle-row"><div><strong>Попереджати про проблеми ПК</strong><p>Процесор довго на 100%, мало пам’яті чи місця на диску, сідає батарея — Джарвіс скаже сам.</p></div><input class="switch" name="pc_alerts" type="checkbox" aria-label="Попереджати про проблеми ПК"></div></div>
+          <div class="settings-section"><div class="settings-title"><h2>Особиста пам’ять</h2><p>З часом Джарвіс враховуватиме більше ваших уподобань. Збережені факти доступні в розділі «Пам’ять».</p></div><div class="toggle-row"><div><strong>Запам’ятовувати з розмов</strong><p>Зберігати чітко висловлені вподобання, звички й цілі. Без припущень і секретів.</p></div><input class="switch" name="auto_memory" type="checkbox" aria-label="Автоматична пам’ять"></div></div>
+          <div class="settings-section"><div class="settings-title"><h2>Керування ПК</h2><p>Для сайтів Джарвіс відкриває окреме вікно Edge зі своїм профілем. Програми читає через Windows UI Automation (кнопки, поля, меню), а екран і миша — запасний варіант. Без підтверджень дії помітно швидші. F8 зупиняє дію та очищає чергу.</p></div>
+          <div class="toggle-row"><div><strong>Окремий стіл Джарвіса</strong><p>Свою роботу (його браузер і програми) Джарвіс виконує на прихованому столі й не займає вашу мишу та екран. Ваші прохання — у вашому браузері.</p></div><input class="switch" name="jarvis_desktop" type="checkbox" aria-label="Окремий стіл Джарвіса"></div>
+          <button type="button" id="show-desk" class="secondary-button voice-launch">Показати стіл Джарвіса на 60 с · F8 — назад <svg><use href="#i-arrow"/></svg></button>
+          <div class="toggle-row"><div><strong>Підтвердження перед діями</strong><p>Запитувати перед кліками, введенням тексту та клавішами.</p></div><input class="switch" name="confirm_desktop" type="checkbox" aria-label="Підтвердження перед діями"></div>
+          <div class="toggle-row"><div><strong>Доступ до екрана без окремого запиту</strong><p>Передавати знімок основного монітора в ChatGPT для ваших команд.</p></div><input class="switch" name="allow_screenshots" type="checkbox" aria-label="Дозволити знімки без окремого запиту"></div>
+          <label class="wide-field">Шлях до codex.exe <span>необов’язково</span><input name="codex_path" placeholder="Знаходиться автоматично"></label></div>
+          <div class="settings-actions"><button class="primary-button" type="submit">Зберегти налаштування</button><button class="secondary-button" type="button" id="reconnect">Перевірити підключення</button><button class="text-button" type="button" id="data-folder">Папка даних</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <footer class="statusbar"><div class="status-text"><span id="activity-dot" class="small-dot"></span><span id="activity" role="status">Готовий до вашої команди</span></div><button id="stop" class="stop-control"><svg><use href="#i-stop"/></svg>Зупинити<span>F8 · Ctrl + Alt + F12</span></button></footer>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="confirmation"><div class="dialog-icon"><svg><use href="#i-screen"/></svg></div><h2>Дозволити дію?</h2><p id="confirmation-text"></p><div class="dialog-actions"><button id="deny" class="secondary-button">Відхилити</button><button id="allow" class="primary-button">Дозволити</button></div></dialog>
+<dialog id="reminder-dialog"><div class="dialog-icon"><svg><use href="#i-bell"/></svg></div><h2>Джарвіс нагадує</h2><p id="reminder-text"></p><div class="dialog-actions"><button id="reminder-later" class="secondary-button">Залишити у списку</button><button id="reminder-done" class="primary-button">Виконано</button></div></dialog>
+</body></html>
